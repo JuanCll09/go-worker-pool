@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// --- Paso 1: Definir la estructura del worker ---
+// DEfinición de la estructura
 func worker(id int, jobs <-chan int, results chan<- int) {
 	for job := range jobs {
 		fmt.Printf("Worker %d started job %d\n", id, job)
@@ -19,7 +19,7 @@ func main() {
 	const numJobs = 20
 	const numWorkers = 4
 
-	// --- Paso 2: Crear el worker pool ---
+	//Crear el worker pool
 	jobs := make(chan int, numJobs)
 	results := make(chan int, numJobs)
 
@@ -32,7 +32,7 @@ func main() {
 	}
 	close(jobs)
 
-	// --- Paso 3: Recibir los resultados ---
+	//Recibir los resultados
 	for a := 1; a <= numJobs; a++ {
 		result := <-results
 		fmt.Printf("Resultado recibido: %d\n", result)
